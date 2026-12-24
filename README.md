@@ -29,7 +29,7 @@ When prompted for a passphrase, press Enter (no passphrase) to allow automated s
 Use `ssh-copy-id` to copy your public key to the server:
 
 ```bash
-scp ~/.ssh/rsync_net_key.pub 123@tv-s009.rsync.net:.ssh/authorized_keys
+scp ~/.ssh/rsync_net_key.pub <user>@<server>.rsync.net:.ssh/authorized_keys
 ```
 
 Enter your password when prompted. This will automatically add your public key to the server's authorized_keys file.
@@ -41,7 +41,7 @@ Copy `.env.example` to `.env` and configure these variables:
 ```bash
 RSYNC_DST=                    # For sql-backup script
 SFTP_DST=                     # For sql-backup script
-RSYNC_NET_SERVER=             # Username@server for mounting (e.g. 123@tv-s009.rsync.net)
+RSYNC_NET_SERVER=             # Username@server for mounting (e.g. <user>@<server>.rsync.net)
 S3_BUCKET=                    # Your S3 bucket name
 RSYNC_NET_S3_MOUNTDIR=        # Local mount point (e.g. /mnt/rsync-s3)
 RSYNC_NET_S3_SUBDIR=          # Remote directory on rsync.net (e.g. s3-backups)
